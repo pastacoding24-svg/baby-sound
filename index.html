@@ -136,12 +136,12 @@ const SND={
 /* 동물 소리는 세 번 이어서 (원래보다 3배 길게) */
 const GAP={dog:.6,cat:.85,duck:.6,cow:1.45,pig:.7,chick:.8};
 for(const k in GAP){const f=SND[k];SND[k]=()=>{for(let n=0;n<3;n++)setTimeout(()=>{try{f()}catch(e){}},n*GAP[k]*1000)}}
-let SPD=1.15,PIT=1.1;try{SPD=+localStorage.getItem('bs-spd')||SPD;PIT=+localStorage.getItem('bs-pit')||PIT}catch(e){}
+let SPD=1.1,PIT=1.6;try{SPD=+localStorage.getItem('bs-spd2')||SPD;PIT=+localStorage.getItem('bs-pit2')||PIT}catch(e){}
 let voiceOn=true,musicOn=true,voices=[],vi=0,started=false,lastErr='';
 const TTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
 const vst=document.getElementById('vst');
 /* 기기에 깔린(로컬) 한국어 음성을 먼저 — 온라인 음성은 이 화면 안에서 막힐 수 있어요 */
-const rank=v=>(v.localService?4:0)+(/natural|neural|premium|enhanced|고급/i.test(v.name)?2:0)+(/yuna|sora|heami|sun-hi|유나|jinho/i.test(v.name)?1:0);
+const rank=v=>(v.localService?4:0)+(/natural|neural|premium|enhanced|고급/i.test(v.name)?2:0)+(/yuna|sora|heami|sun-?hi|seoyeon|ji-?min|유나|선희|female|여/i.test(v.name)?3:0)-(/injoon|inho|jinho|hyunsu|male|남/i.test(v.name)&&!/female/i.test(v.name)?3:0);
 function status(){if(!TTS){vst.textContent='이 브라우저는 음성 합성을 지원하지 않아요. Chrome·Safari·Edge 최신판에서 열어 주세요.';return}
  const v=voices[vi];vst.textContent=voices.length?('목소리: '+v.name+(started?' — 잘 나오고 있어요':'')+(lastErr?' (오류: '+lastErr+')':'')):('한국어 음성을 아직 못 찾았어요'+(lastErr?' (오류: '+lastErr+')':'')+'. 기기 기본 목소리로 시도해요.')}
 const loadV=()=>{try{voices=speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang)||/korean|한국/i.test(v.name)).sort((a,b)=>rank(b)-rank(a));vi=0}catch(e){}status()};
@@ -166,8 +166,8 @@ const cap=document.getElementById('cap');let capT;
 function caption(t){cap.textContent=t;cap.classList.add('on');clearTimeout(capT);capT=setTimeout(()=>cap.classList.remove('on'),2600)}
 function say(t,{pitch=1,rate=1}={}){caption(t);return new Promise(res=>{let r=false;const go=()=>{if(!r){r=true;setTimeout(res,250)}};setTimeout(go,4000+t.length*300);if(!voiceOn||!TTS){setTimeout(go,700+t.length*170);return}utter(t,pitch,rate,go)})}
 const sl=(id,get,set,key,lab)=>{const r=document.getElementById(id),o=document.getElementById(id+'v');r.value=get();const show=()=>o.textContent=lab(+r.value);show();r.addEventListener('input',()=>{set(+r.value);show();try{localStorage.setItem(key,r.value)}catch(e){}});r.addEventListener('change',()=>{try{speechSynthesis.cancel()}catch(e){}setTimeout(()=>say(id==='spd'?'이 빠르기 어때요?':'이 목소리 어때요?'),200)});r.addEventListener('pointerdown',e=>e.stopPropagation())};
-sl('spd',()=>SPD,v=>SPD=v,'bs-spd',v=>v.toFixed(2)+'배');
-sl('pit',()=>PIT,v=>PIT=v,'bs-pit',v=>v<.85?'낮게':v>1.3?'높게':'보통');
+sl('spd',()=>SPD,v=>SPD=v,'bs-spd2',v=>v.toFixed(2)+'배');
+sl('pit',()=>PIT,v=>PIT=v,'bs-pit2',v=>v<.85?'낮게':v>1.45?'귀엽게':v>1.2?'높게':'보통');
 document.getElementById('vtest').addEventListener('click',e=>{e.stopPropagation();A();loadV();let w=0;try{if(speechSynthesis.speaking){speechSynthesis.cancel();w=200}}catch(x){}setTimeout(()=>say('안녕, 우리 아기! 목소리 잘 들려요?'),w)});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const sky=document.getElementById('sky');
