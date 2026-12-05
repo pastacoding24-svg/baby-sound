@@ -158,7 +158,9 @@ function utter(t,pitch,rate,done,tries=0){if(!TTS||!voiceOn){done&&done();return
  u.onerror=e=>{lastErr=e.error||'알 수 없음';status();if(!ok&&tries<3&&lastErr!=='interrupted'&&lastErr!=='canceled'){fin=true;keep=keep.filter(x=>x!==u);utter(t,pitch,rate,done,tries+1)}else end()};
  keep.push(u);ss.speak(u);
  setTimeout(()=>{if(!ok&&!fin){if(tries<3){fin=true;try{ss.cancel()}catch(e){}lastErr='시작 안 됨';status();setTimeout(()=>utter(t,pitch,rate,done,tries+1),150)}}},2500)}
-function speak(w,delay){setTimeout(()=>utter(w,1.25,1),delay)}
+/* 동물·악기 소리는 늘어뜨려 귀엽게 읽기 */
+const STR={'멍멍':'머엉~ 머엉~','야옹':'야~옹 야~옹','꽥꽥':'꽤액~ 꽤액~','음매':'음~매에~ 음~매에~','꿀꿀':'꾸울~ 꾸울~','삐약삐약':'삐~약 삐~약','둥둥':'두웅~ 두웅~','딩동댕':'디잉~ 도옹~ 대앵~','딸랑딸랑':'따알랑~ 따알랑~','반짝반짝':'반~짝 반~짝'};
+function speak(w,delay){setTimeout(()=>utter(STR[w]||w,1.25,.8),delay)}
 /* 아이폰·사파리는 첫 소리를 반드시 손가락 누름 안에서 내야 해서, 누를 때 미리 깨워 둬요 */
 function unlock(){if(!TTS)return;try{if(!speechSynthesis.speaking){const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='ko-KR';speechSynthesis.speak(u)}speechSynthesis.resume()}catch(e){}}
 document.addEventListener('pointerdown',unlock,{capture:true,once:true});
@@ -209,7 +211,7 @@ async function scene(my){const live=()=>talkOn&&my===run;
   await say(ANIMAL[id]+'야! 안녕, '+ANIMAL[id]+'야!');if(!live())return el.classList.remove('look');
   await say(ANIMAL[id]+'는 어떻게 울지?');if(!live())return el.classList.remove('look');
   el.classList.remove('look');play(id,false);await wait(SND_LEN[id]);
-  await say(p.say+'! '+p.say+'!',{pitch:1.25,rate:.95});if(!live())return;
+  caption(p.say+'! '+p.say+'!');await new Promise(r=>utter(STR[p.say]||p.say,1.25,.8,()=>setTimeout(r,250)));if(!live())return;
   await say(pick(PRAISE));
  }else if(kind<.75){await say('어디 있지? 어디 있지?');if(!live())return;await wait(500);
   const d=document.createElement('div');d.className='peek';d.textContent='까꿍!';document.body.appendChild(d);setTimeout(()=>d.remove(),1500);
