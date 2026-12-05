@@ -37,13 +37,33 @@ h1{margin:0;font-size:clamp(30px,6vw,46px);line-height:1.05;font-weight:400}
 .pad.look{outline:6px solid #ffd95e;outline-offset:4px;animation:breathe 1s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.05)}}
 .stage{position:fixed;inset:0;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:max(16px,env(safe-area-inset-top)) 16px 90px;background:radial-gradient(circle at 50% 42%,var(--sc) 0 30%,var(--sd) 100%);color:#fff;text-align:center;cursor:pointer;touch-action:manipulation}
-.stage.on{display:flex}.stage{gap:0;padding-bottom:20px}
-.stage svg{width:min(96vw,calc(100vh - 300px));min-width:min(60vw,60vh);height:auto;aspect-ratio:1;filter:drop-shadow(0 18px 0 rgba(0,0,0,.12))}
-.stage.in svg{animation:boing .7s cubic-bezier(.3,1.6,.5,1)}
-.stage.hit svg{animation:wig .6s}
+.stage.on{display:flex}.stage{gap:0;justify-content:flex-start;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:100px}
+.stage .face{width:min(62vw,30vh);height:auto;aspect-ratio:1;flex:none;filter:drop-shadow(0 12px 0 rgba(0,0,0,.12))}
+.stage.noscene .face{width:min(90vw,calc(100vh - 300px))}
+.stage.in .face{animation:boing .7s cubic-bezier(.3,1.6,.5,1)}
+.stage.hit .face{animation:wig .6s}
+.stage .nm{display:flex;align-items:baseline;justify-content:center;gap:.4em;flex-wrap:wrap;margin:2px 0 1.5vh}
+.scene{width:min(94vw,calc((100vh - 30vh - 12vmin - 150px)*1.82));aspect-ratio:200/110;flex:none;border-radius:clamp(16px,3vw,28px);overflow:hidden;border:5px solid rgba(255,255,255,.9);box-shadow:0 8px 0 rgba(0,0,0,.12);background:#d9f1ff}
+.scene svg{display:block;width:100%;height:100%}
+.stage.noscene .scene{display:none}
+.scene [class]{transform-box:fill-box}
+.scene .wv{animation:wv 2s linear infinite}@keyframes wv{to{transform:translateX(20px)}}
+.scene .bob{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(3px)}}
+.scene .sw{animation:sw 1.2s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+.scene .tilt{animation:tilt 1.4s ease-in-out infinite alternate}@keyframes tilt{from{transform:rotate(0)}to{transform:rotate(22deg)}}
+.scene .lift{animation:lift 1.6s ease-in-out infinite alternate}@keyframes lift{0%,20%{transform:rotate(0)}100%{transform:rotate(70deg)}}
+.scene .run{animation:run 5s linear infinite}@keyframes run{from{transform:translateX(-90px)}to{transform:translateX(230px)}}
+.scene .pace{animation:pace 5s ease-in-out infinite alternate}@keyframes pace{from{transform:translateX(-24px)}to{transform:translateX(28px)}}
+.scene .up{animation:up 2.4s ease-out infinite;opacity:0}@keyframes up{0%{transform:translate(0,0);opacity:0}20%{opacity:1}100%{transform:translate(10px,-32px);opacity:0}}
+.scene .fall{animation:fall 4s linear infinite}@keyframes fall{from{transform:translateY(-30px)}to{transform:translateY(130px)}}
+.scene .hop{animation:hop .8s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-9px)}}
+.scene .bre{animation:bre 2.6s ease-in-out infinite}@keyframes bre{50%{transform:scale(1.04,1.08)}}
+.scene .jaw{animation:jaw 2.6s ease-in-out infinite}@keyframes jaw{0%,35%,100%{transform:rotate(0)}50%,80%{transform:rotate(-28deg)}}
+.scene .sn{animation:sn 1.8s ease-out infinite;opacity:0}@keyframes sn{0%{transform:translate(0,0);opacity:0}30%{opacity:1}100%{transform:translate(34px,-20px);opacity:0}}
+.scene .tw{animation:tw 1.6s ease-in-out infinite}@keyframes tw{50%{opacity:.3}}
 .stage b{font-weight:400;font-size:clamp(56px,13vmin,120px);line-height:1;color:#fff;-webkit-text-stroke:6px rgba(34,48,74,.55);paint-order:stroke}
 .stage small{font-size:clamp(26px,5vmin,44px);-webkit-text-stroke:4px rgba(34,48,74,.5);paint-order:stroke}
-.stage p{margin:10px 0 0;max-width:min(92vw,760px);font-size:clamp(20px,3.6vmin,32px);line-height:1.3;text-wrap:balance;-webkit-text-stroke:3px rgba(34,48,74,.45);paint-order:stroke}
+.stage p{display:none;margin:10px 0 0;max-width:min(92vw,760px);font-size:clamp(20px,3.6vmin,32px);line-height:1.3;text-wrap:balance;-webkit-text-stroke:3px rgba(34,48,74,.45);paint-order:stroke}
 .stage p:empty{display:none}
 .stage .x{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;font:inherit;font-size:18px;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:rgba(255,255,255,.92);color:#22304a;box-shadow:0 4px 0 rgba(0,0,0,.15);cursor:pointer}
 .stage .x:focus-visible{outline:4px solid #22304a;outline-offset:3px}
@@ -52,7 +72,7 @@ h1{margin:0;font-size:clamp(30px,6vw,46px);line-height:1.05;font-weight:400}
 @keyframes pk{0%{transform:scale(.2);opacity:0}30%{transform:scale(1.15);opacity:1}70%{transform:scale(1)}100%{opacity:0}}
 .tog button:focus-visible,.pad:focus-visible{outline:4px solid #ff7a59;outline-offset:3px}
 .credit{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 max(4vw,14px) 30px;font-size:14px;opacity:.75}.credit summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.credit p{margin:0;font-family:system-ui,sans-serif;line-height:1.5}
-#wake{position:fixed;z-index:9;left:50%;top:max(80px,env(safe-area-inset-top));transform:translateX(-50%);display:none;padding:16px 28px;border-radius:28px;background:#ff7a59;color:#fff;font-size:clamp(22px,4.5vw,30px);line-height:1.2;text-align:center;box-shadow:0 6px 0 #c4472c;pointer-events:none;animation:breathe 1.4s ease-in-out infinite}
+#wake{position:fixed;z-index:9;left:50%;bottom:120px;transform:translateX(-50%);display:none;padding:16px 28px;border-radius:28px;background:#ff7a59;color:#fff;font-size:clamp(22px,4.5vw,30px);line-height:1.2;text-align:center;box-shadow:0 6px 0 #c4472c;pointer-events:none;animation:breathe 1.4s ease-in-out infinite}
 #wake.on{display:block}#wake small{font-size:.65em}
 .hint{position:relative;z-index:1;margin:4px max(4vw,14px) 10px;font-size:16px;opacity:.8}
 main{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:clamp(12px,2.4vw,24px);padding:6px max(4vw,14px) 40px;max-width:1240px;margin:0 auto}
@@ -68,7 +88,7 @@ main{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-
 @keyframes up{0%{transform:translate(-50%,-50%) scale(.2)}100%{transform:translate(-50%,-260%) scale(1.15);opacity:0}}
 @keyframes pop{0%{transform:translate(-50%,-30%) scale(.4)}25%{transform:translate(-50%,-70%) scale(1.15)}100%{transform:translate(-50%,-160%) scale(1);opacity:0}}
 @media(max-width:600px){main{grid-template-columns:repeat(2,minmax(0,1fr))}.pad b{font-size:21px}h1{font-size:30px}}
-@media(prefers-reduced-motion:reduce){.pad.look{animation:none}.pad.hit svg,.stage svg,.bub,.word,.peek{animation-duration:.01s}}
+@media(prefers-reduced-motion:reduce){.pad.look,.scene svg *{animation:none!important}.scene .up,.scene .sn{opacity:1}.pad.hit svg,.stage .face,.bub,.word,.peek{animation-duration:.01s}}
 </style>
 </head>
 <body>
@@ -89,7 +109,7 @@ main{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-
 <main id="grid"></main>
 <details class="credit"><summary>소리 출처</summary><p>동물 소리는 위키미디어 공용의 녹음을 잘라 썼어요. 각 저작자와 라이선스: 강아지 – Amada44 (CC BY-SA 3.0), 고양이 – Tobias Puderer (CC BY-SA 3.0), 오리 – Jonathon Jongsma (CC BY-SA 3.0), 젖소 – MichaeltheFox8621 (CC BY-SA 4.0), 돼지 – erdie (CC BY 3.0)·Secretlondon (CC BY-SA 3.0), 병아리 – Md. Tahmid Hossain (CC0), 사자 – த*உழவன் (퍼블릭 도메인), 코끼리 – தகவலுழவன் (CC0), 원숭이(일본원숭이) – Furuyama T·Kobayasi K·Riquimaroux H (CC BY 4.0), 얼룩말 – DiegoC472 (CC BY-SA 4.0), 기린 – Anton Baotic·Florian Sicks·Angela S. Stoeger (CC BY-SA 4.0), 하마 – LokYYs (CC BY-SA 4.0), 호랑이 – Bilberryerer (CC BY-SA 4.0), 곰 – Shizhao (CC BY 3.0), 펭귄(아프리카펭귄) – Favaro L 외 (CC BY 4.0). 잘라 다듬은 소리도 같은 라이선스를 따라요.</p></details>
 <div id="sky"></div>
-<div class="stage" id="stage" aria-live="polite"><button class="x" id="stop">멈추기</button><svg viewBox="0 0 100 100" aria-hidden="true"></svg><b></b><small></small><p></p></div>
+<div class="stage" id="stage" aria-live="polite"><button class="x" id="stop">멈추기</button><svg class="face" viewBox="0 0 100 100" aria-hidden="true"></svg><div class="nm"><b></b><small></small></div><div class="scene"><svg viewBox="0 0 200 110" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg></div><p></p></div>
 <div id="cap" aria-live="polite"></div>
 <div id="wake">화면을 한 번 톡 눌러 주세요<br><small>소리가 다시 나와요</small></div>
 <script>
@@ -115,6 +135,90 @@ const P=[
  {id:'bell',name:'방울',say:'딸랑딸랑',c:'#ffd95e',d:'#d49b12'},
  {id:'star',name:'반짝 별',say:'반짝반짝',c:'#b9a6ff',d:'#7b61e0'}
 ];
+
+/* 자동 소리 화면 아래쪽: 동물의 전체 모습이 설명처럼 움직이는 장면 (200×110) */
+const an=(c,o,d,dl)=>`class="${c}" style="transform-origin:${o||'50% 50%'};animation-duration:${d}s;animation-delay:${dl||0}s"`;
+const SKY=(c='#d9f1ff')=>`<rect width="200" height="110" fill="${c}"/>`,SUN='<circle cx="178" cy="18" r="9" fill="#ffd95e"/>';
+const GR=(c='#8fd16a',y=88)=>`<rect y="${y}" width="200" height="${110-y}" fill="${c}"/>`;
+const WAT=(y,c='#5bb8f0',o=.85)=>`<g class="wv"><path d="M-40 ${y} ${'q5 -3 10 0 t10 0 '.repeat(14)}V110H-40Z" fill="${c}" opacity="${o}"/></g>`;
+const ey=(x,y,r=1.8)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#22304a"/><circle cx="${x+.6}" cy="${y-.6}" r=".6" fill="#fff"/>`;
+const tuft=x=>`<path d="M${x} 90q2-8 4 0q2-9 4 0q2-7 4 0" stroke="#5aa83a" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+const ST='stroke-linecap="round" stroke-linejoin="round"';
+const SC={
+ duck:p=>`${SKY()}${SUN}<path d="M18 66v-26M24 66v-20M170 66v-24" stroke="#5aa83a" stroke-width="3" ${ST}/><ellipse cx="18" cy="38" rx="2.5" ry="6" fill="#8a5a3c"/>
+  <g class="bob"><g ${an('sw','50% 0%',.45)}><path d="M95 72v9l-9 7q9-4 18 0l-9-7" fill="#ff7a00" stroke="#c45a00" stroke-width="1"/></g><g ${an('sw','50% 0%',.45,.22)}><path d="M108 72v9l-9 7q9-4 18 0l-9-7" fill="#ff7a00" stroke="#c45a00" stroke-width="1"/></g>
+  <path d="M77 60l-9-7 3 12z" fill="${p.c}" stroke="${p.d}" stroke-width="1.5"/><ellipse cx="100" cy="64" rx="25" ry="12" fill="${p.c}" stroke="${p.d}" stroke-width="1.5"/><path d="M88 60q13-9 24 2q-11 7-24-2z" fill="#ffe14a"/>
+  <circle cx="122" cy="46" r="10" fill="${p.c}" stroke="${p.d}" stroke-width="1.5"/>${ey(125,44)}<path d="M131 45l10 2-10 4z" fill="#ffa53b"/></g>
+  ${WAT(66,'#5bb8f0',.4)}<ellipse cx="100" cy="68" rx="34" ry="3" fill="none" stroke="#fff" stroke-width="1.2" class="tw"/>`,
+ dog:p=>`${SKY()}${SUN}${GR()}${tuft(170)}${tuft(20)}<g><path d="M36 84h16" stroke="#fff" stroke-width="4" ${ST}/><circle cx="35" cy="82" r="3" fill="#fff"/><circle cx="35" cy="86" r="3" fill="#fff"/><circle cx="53" cy="82" r="3" fill="#fff"/><circle cx="53" cy="86" r="3" fill="#fff"/></g>
+  ${[0,.6,1.2].map(d=>`<circle cx="56" cy="78" r="2" fill="${p.d}" opacity=".6" ${an('sn','50% 50%',1.8,d)}/>`).join('')}
+  <g ${an('sw','0% 100%',.25)}><path d="M143 66q12-8 8-22" stroke="${p.d}" stroke-width="4" fill="none" ${ST}/></g>
+  ${[102,110,128,136].map(x=>`<rect x="${x}" y="74" width="6" height="15" rx="3" fill="${p.c}" stroke="${p.d}" stroke-width="1.2"/>`).join('')}<ellipse cx="120" cy="70" rx="25" ry="12" fill="${p.c}" stroke="${p.d}" stroke-width="1.5"/>
+  <g ${an('bob','50% 50%',.6)}><circle cx="94" cy="58" r="12" fill="${p.c}" stroke="${p.d}" stroke-width="1.5"/><ellipse cx="101" cy="57" rx="4.5" ry="9" fill="${p.d}"/>${ey(90,55)}<ellipse cx="82" cy="61" rx="3" ry="2.4" fill="#22304a"/></g>`,
+ cat:p=>`${SKY('#ffeccc')}${GR('#e8c9a0',90)}<rect x="20" y="30" width="34" height="26" rx="3" fill="#bfe6ff" stroke="#fff" stroke-width="3"/>
+  <g ${an('sw','0% 100%',1.4)}><path d="M114 88q24-2 20-28" stroke="${p.c}" stroke-width="6" fill="none" ${ST}/></g>
+  <g class="bre" style="transform-origin:50% 100%"><ellipse cx="100" cy="74" rx="16" ry="16" fill="${p.c}" stroke="${p.d}" stroke-width="1.5"/></g>
+  <path d="M89 42l2-13 9 7zM111 42l-2-13-9 7z" fill="${p.c}" stroke="${p.d}" stroke-width="1.5" ${ST}/><circle cx="100" cy="50" r="13" fill="${p.c}" stroke="${p.d}" stroke-width="1.5"/>${ey(95,48)}${ey(105,48)}<path d="M98 53l2 2 2-2z" fill="#ff8fa3"/>
+  <path d="M93 54L70 49M93 56L70 58M107 54L130 49M107 56L130 58" stroke="#22304a" stroke-width="1" ${ST}/>
+  ${[0,.8,1.6].map(d=>`<text x="118" y="40" font-size="12" fill="${p.d}" ${an('up','50% 50%',2.4,d)}>♪</text>`).join('')}`,
+ cow:p=>`${SKY()}${SUN}${GR()}${tuft(60)}${tuft(52)}${tuft(150)}
+  <g><rect x="166" y="62" width="16" height="26" rx="4" fill="#fff" stroke="#9fd3ff" stroke-width="1.5"/><rect x="169" y="56" width="10" height="7" rx="2" fill="#6fb7ff"/><rect x="166" y="72" width="16" height="7" fill="#9fd3ff"/></g><path d="M186 58l3-3M188 64h4" stroke="#ffd95e" stroke-width="2" ${ST} class="tw"/>
+  ${[94,104,128,138].map(x=>`<rect x="${x}" y="72" width="7" height="17" rx="3" fill="#fff" stroke="#c9c9d6" stroke-width="1.2"/>`).join('')}<path d="M146 58q8 6 4 20" stroke="#c9c9d6" stroke-width="2.5" fill="none" ${ST}/>
+  <rect x="88" y="50" width="60" height="28" rx="13" fill="#fff" stroke="#c9c9d6" stroke-width="1.5"/><ellipse cx="108" cy="58" rx="8" ry="6" fill="${p.d}"/><ellipse cx="132" cy="66" rx="7" ry="5" fill="${p.d}"/><ellipse cx="120" cy="79" rx="7" ry="4" fill="#ffc2cf"/>
+  <g ${an('tilt','100% 0%',1.4)}><path d="M80 50q-4-8 2-10M92 50q4-8-2-10" stroke="#d8c39a" stroke-width="3" fill="none" ${ST}/><ellipse cx="84" cy="60" rx="11" ry="12" fill="#fff" stroke="#c9c9d6" stroke-width="1.5"/>${ey(80,56)}<ellipse cx="80" cy="68" rx="8" ry="6" fill="#ffc2cf"/></g>`,
+ pig:p=>`${SKY()}${SUN}${GR('#a5d36a')}<ellipse cx="100" cy="94" rx="64" ry="11" fill="#8a5a3c"/>
+  ${[0,.5,1,1.5].map((d,i)=>`<circle cx="${70+i*18}" cy="88" r="2.5" fill="#8a5a3c" ${an('up','50% 50%',1.8,d)}/>`).join('')}
+  <g ${an('sw','50% 100%',.9)}><path d="M76 70q-8-4-4-10q4-2 2 4" stroke="${p.d}" stroke-width="2" fill="none" ${ST}/>${[86,94,108,116].map(x=>`<rect x="${x}" y="80" width="6" height="10" rx="3" fill="${p.c}" stroke="${p.d}" stroke-width="1.2"/>`).join('')}
+  <ellipse cx="100" cy="74" rx="25" ry="15" fill="${p.c}" stroke="${p.d}" stroke-width="1.5"/><ellipse cx="92" cy="80" rx="7" ry="4" fill="#8a5a3c" opacity=".7"/><ellipse cx="110" cy="70" rx="4" ry="3" fill="#8a5a3c" opacity=".6"/>
+  <path d="M118 58l2-9 7 7z" fill="${p.d}"/><circle cx="125" cy="67" r="11" fill="${p.c}" stroke="${p.d}" stroke-width="1.5"/>${ey(127,63)}<ellipse cx="135" cy="69" rx="4" ry="5" fill="${p.d}"/><circle cx="135" cy="67.5" r="1" fill="#9e3f5a"/><circle cx="135" cy="70.5" r="1" fill="#9e3f5a"/></g>`,
+ chick:p=>`${SKY()}${SUN}${GR()}${tuft(10)}<path d="M26 88q-6-18 10-22q16 4 10 22z" fill="#fff" stroke="#e5dcc6" stroke-width="1.5"/><path d="M28 72l4 4 4-5 4 5 4-4" stroke="#e5dcc6" stroke-width="1.5" fill="none"/>
+  <g class="hop"><path d="M70 88v-5M76 88v-5" stroke="#ff9f1c" stroke-width="2" ${ST}/><circle cx="73" cy="74" r="10" fill="${p.c}" stroke="${p.d}" stroke-width="1.2" stroke-dasharray="2 1.5"/>${ey(77,71)}<path d="M82 73l5 1.5-5 2z" fill="#ff9f1c"/><path d="M66 75q-4 2-2 6" stroke="${p.d}" stroke-width="1.5" fill="none"/></g>
+  <path d="M98 70h24m-6-6l6 6-6 6" stroke="#fff" stroke-width="4" fill="none" ${ST} class="tw"/>
+  <g ${an('bob','50% 50%',1.2)}><path d="M150 88v-8M160 88v-8" stroke="#ff9f1c" stroke-width="2.5" ${ST}/><path d="M142 64q-12-10-6-20q4 10 10 10z" fill="#c9c9d6"/><ellipse cx="156" cy="70" rx="18" ry="13" fill="#fff" stroke="#d8d8e2" stroke-width="1.5"/>
+  <circle cx="172" cy="52" r="9" fill="#fff" stroke="#d8d8e2" stroke-width="1.5"/><path d="M168 44q2-6 5-2q2-5 5 1" fill="#e05a5a"/>${ey(174,50)}<path d="M180 52l6 2-6 2z" fill="#ff9f1c"/><path d="M177 58q2 4 0 6" stroke="#e05a5a" stroke-width="3" ${ST}/></g>`,
+ lion:p=>`${SKY('#ffe6b0')}<circle cx="170" cy="22" r="12" fill="#ffb347"/>${GR('#e8c76a')}<path d="M40 88q2-26-2-40" stroke="#8a5a3c" stroke-width="4" fill="none" ${ST}/><ellipse cx="40" cy="44" rx="30" ry="8" fill="#6aa84f"/>${tuft(80)}${tuft(170)}
+  <g ${an('sw','0% 100%',1.1)}><path d="M152 68q14-6 12-20" stroke="${p.c}" stroke-width="3" fill="none" ${ST}/><circle cx="164" cy="47" r="4" fill="#d9822b"/></g>
+  ${[110,118,138,146].map(x=>`<rect x="${x}" y="72" width="7" height="17" rx="3" fill="${p.c}" stroke="${p.d}" stroke-width="1.2"/>`).join('')}<ellipse cx="130" cy="68" rx="27" ry="13" fill="${p.c}" stroke="${p.d}" stroke-width="1.5"/>
+  <g ${an('sw','50% 50%',2.2)} ><circle cx="104" cy="56" r="17" fill="#d9822b"/></g><circle cx="101" cy="57" r="10.5" fill="${p.c}" stroke="${p.d}" stroke-width="1.2"/>${ey(97,54)}<path d="M92 59h4l-2 2z" fill="#7a3e12"/><path d="M94 61q-2 3-4 1" stroke="#7a3e12" stroke-width="1" fill="none"/>`,
+ elephant:p=>`${SKY()}${SUN}${GR('#c9b37a')}<ellipse cx="58" cy="94" rx="40" ry="8" fill="#5bb8f0"/>
+  ${[0,.4,.8].map((d,i)=>`<circle cx="${62+i*6}" cy="40" r="2" fill="#5bb8f0" ${an('up','50% 50%',1.6,d)}/>`).join('')}
+  ${[112,122,142,152].map(x=>`<rect x="${x}" y="72" width="10" height="17" rx="4" fill="${p.c}" stroke="${p.d}" stroke-width="1.2"/>`).join('')}<path d="M162 62q6 6 4 14" stroke="${p.d}" stroke-width="2" fill="none" ${ST}/>
+  <ellipse cx="134" cy="62" rx="31" ry="20" fill="${p.c}" stroke="${p.d}" stroke-width="1.5"/>
+  <g ${an('lift','100% 0%',1.6)}><path d="M90 60q-14 8-16 28" stroke="${p.d}" stroke-width="9" fill="none" ${ST}/><path d="M90 60q-14 8-16 28" stroke="${p.c}" stroke-width="6" fill="none" ${ST}/></g>
+  <circle cx="98" cy="54" r="15" fill="${p.c}" stroke="${p.d}" stroke-width="1.5"/><ellipse cx="110" cy="55" rx="10" ry="14" fill="#a3b0c6" stroke="${p.d}" stroke-width="1.2"/>${ey(93,50)}`,
+ monkey:p=>`${SKY('#dff5d8')}${GR('#8fd16a',96)}<path d="M-5 16q60 8 120 0t100 4" stroke="#8a5a3c" stroke-width="7" fill="none" ${ST}/>${[20,60,150,180].map(x=>`<ellipse cx="${x}" cy="12" rx="9" ry="5" fill="#5aa83a"/>`).join('')}
+  <g ${an('sw','50% 0%',1.1)}><path d="M100 17l3 22" stroke="${p.c}" stroke-width="4" ${ST}/><circle cx="100" cy="17" r="3" fill="#f3d3b0"/>
+  <path d="M108 68q16 6 10-10q-3-6 2-8" stroke="${p.d}" stroke-width="3" fill="none" ${ST}/><path d="M98 64l-4 14M108 64l3 14" stroke="${p.c}" stroke-width="4" ${ST}/><path d="M96 46l-8 12" stroke="${p.c}" stroke-width="4" ${ST}/>
+  <ellipse cx="103" cy="54" rx="10" ry="13" fill="${p.c}" stroke="${p.d}" stroke-width="1.2"/><circle cx="91" cy="38" r="3.5" fill="#f3d3b0" stroke="${p.d}"/><circle cx="111" cy="38" r="3.5" fill="#f3d3b0" stroke="${p.d}"/><circle cx="101" cy="38" r="10" fill="${p.c}" stroke="${p.d}" stroke-width="1.2"/><ellipse cx="101" cy="41" rx="7" ry="6" fill="#f3d3b0"/>${ey(98,38)}${ey(104,38)}<path d="M98 44q3 2 6 0" stroke="#7a3e12" stroke-width="1" fill="none"/></g>`,
+ zebra:p=>`${SKY('#ffe6b0')}<circle cx="30" cy="22" r="11" fill="#ffb347"/>${GR('#e8c76a')}${tuft(40)}${tuft(120)}<ellipse cx="160" cy="46" rx="26" ry="6" fill="#6aa84f"/><path d="M160 88v-40" stroke="#8a5a3c" stroke-width="3"/>
+  <g class="run"><g class="bob" style="animation-duration:.4s">${[[8,0],[16,.2],[36,.1],[44,.3]].map(([x,d])=>`<g ${an('sw','50% 0%',.2,d)}><path d="M${x} 70v18" stroke="#fff" stroke-width="4.5" ${ST}/><path d="M${x} 84v4" stroke="${p.d}" stroke-width="4.5" ${ST}/></g>`).join('')}
+  <path d="M4 62q-8 2-8 10" stroke="${p.d}" stroke-width="2" fill="none" ${ST}/><ellipse cx="26" cy="64" rx="23" ry="11" fill="#fff" stroke="${p.d}" stroke-width="1.5"/><path d="M14 54v18M22 53v22M30 53v22M38 54v18" stroke="${p.d}" stroke-width="2.5"/>
+  <path d="M44 60l8-20h8l-4 22z" fill="#fff" stroke="${p.d}" stroke-width="1.5" ${ST}/><path d="M46 52l8-1M48 47l8-1" stroke="${p.d}" stroke-width="2"/><path d="M50 40l8 2" stroke="${p.d}" stroke-width="4" ${ST}/>
+  <ellipse cx="62" cy="42" rx="9" ry="6" fill="#fff" stroke="${p.d}" stroke-width="1.5"/><ellipse cx="68" cy="44" rx="4" ry="4" fill="#5a5a6a"/>${ey(60,40)}<path d="M55 36l-1-6 4 4z" fill="#fff" stroke="${p.d}" stroke-width="1.2"/></g></g>`,
+ giraffe:p=>`${SKY()}${SUN}${GR()}<path d="M160 88V40" stroke="#8a5a3c" stroke-width="6"/><circle cx="160" cy="26" r="24" fill="#6aa84f"/><circle cx="146" cy="30" r="12" fill="#7cc35d"/>
+  <ellipse cx="142" cy="30" rx="3" ry="2" fill="#7cc35d" ${an('fall','50% 50%',5,1)}/>
+  ${[74,82,100,108].map(x=>`<rect x="${x}" y="72" width="5" height="18" rx="2" fill="${p.c}" stroke="${p.d}" stroke-width="1"/>`).join('')}<path d="M70 66q-6 4-4 12" stroke="${p.d}" stroke-width="1.5" fill="none" ${ST}/>
+  <ellipse cx="90" cy="66" rx="22" ry="11" fill="${p.c}" stroke="${p.d}" stroke-width="1.5"/>${[[82,62],[94,60],[100,68],[86,70]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="${p.d}" opacity=".6"/>`).join('')}
+  <g ${an('sw','0% 100%',1.8)}><path d="M102 64l22-38h7l-18 40z" fill="${p.c}" stroke="${p.d}" stroke-width="1.5" ${ST}/><circle cx="116" cy="46" r="2.5" fill="${p.d}" opacity=".6"/><circle cx="122" cy="36" r="2.2" fill="${p.d}" opacity=".6"/>
+  <path d="M126 22v-6M131 22v-6" stroke="${p.d}" stroke-width="2" ${ST}/><ellipse cx="134" cy="26" rx="10" ry="6" fill="${p.c}" stroke="${p.d}" stroke-width="1.5"/>${ey(131,24)}<path d="M141 28q2 2 0 3" stroke="#7a4a12" stroke-width="1.2" fill="none"/></g>`,
+ hippo:p=>`${SKY()}${SUN}<path d="M0 50h200" stroke="#7cc35d" stroke-width="6"/>${WAT(58,'#4aa3e0',1)}
+  <g transform="translate(100 62) scale(1.3) translate(-100 -68)"><g class="bob"><ellipse cx="104" cy="70" rx="26" ry="8" fill="${p.c}" stroke="${p.d}" stroke-width="1.5"/><path d="M90 66v4M98 66v4M110 66v4M118 66v4" stroke="#fff" stroke-width="3" ${ST}/><ellipse cx="108" cy="64" rx="22" ry="7" fill="#ff8fa3"/>
+  <g class="jaw" style="transform-origin:0% 100%"><ellipse cx="100" cy="56" rx="30" ry="12" fill="${p.c}" stroke="${p.d}" stroke-width="1.5"/><circle cx="82" cy="44" r="5" fill="${p.c}" stroke="${p.d}" stroke-width="1.2"/><circle cx="94" cy="44" r="5" fill="${p.c}" stroke="${p.d}" stroke-width="1.2"/>${ey(82,44)}${ey(94,44)}<circle cx="76" cy="40" r="2.5" fill="${p.d}"/><ellipse cx="122" cy="52" rx="2" ry="1.4" fill="${p.d}"/><ellipse cx="126" cy="54" rx="2" ry="1.4" fill="${p.d}"/></g></g></g>
+  ${WAT(72,'#4aa3e0',.75)}${[0,1.2].map(d=>`<circle cx="70" cy="76" r="2" fill="#fff" ${an('up','50% 50%',2.4,d)}/>`).join('')}`,
+ tiger:p=>`${SKY()}${SUN}<path d="M0 52h200" stroke="#7cc35d" stroke-width="6"/>${WAT(62,'#4aa3e0',1)}
+  <g transform="translate(100 60) scale(1.6) translate(-105 -62)"><g class="pace"><g class="bob"><ellipse cx="122" cy="66" rx="20" ry="6" fill="${p.c}" stroke="${p.d}" stroke-width="1.2"/><path d="M112 61l2 8M120 60l2 9M128 61l2 8" stroke="#3a2418" stroke-width="2"/>
+  <circle cx="92" cy="54" r="3.5" fill="${p.c}" stroke="${p.d}"/><circle cx="108" cy="54" r="3.5" fill="${p.c}" stroke="${p.d}"/><circle cx="100" cy="60" r="11" fill="${p.c}" stroke="${p.d}" stroke-width="1.5"/><path d="M100 50v4M95 51l1 3M105 51l-1 3M89 60h4M107 60h4" stroke="#3a2418" stroke-width="1.8" ${ST}/>${ey(96,58)}${ey(104,58)}<ellipse cx="100" cy="64" rx="5" ry="3.5" fill="#fff3d6"/><path d="M98 62h4l-2 2z" fill="#3a2418"/></g></g></g>
+  ${WAT(66,'#4aa3e0',.7)}<ellipse cx="100" cy="68" rx="30" ry="3" fill="none" stroke="#fff" stroke-width="1.2" class="tw"/>`,
+ bear:p=>`${SKY('#cfe0f5')}${GR('#ffffff',86)}<path d="M28 90Q28 28 90 26Q152 28 152 90Z" fill="#8a7560"/><path d="M46 90Q46 44 90 42Q134 44 134 90Z" fill="#3d3026"/>
+  <g class="bre" style="transform-origin:50% 100%"><ellipse cx="96" cy="80" rx="27" ry="12" fill="${p.c}" stroke="${p.d}" stroke-width="1.5"/></g><circle cx="66" cy="70" r="4" fill="${p.c}" stroke="${p.d}"/><circle cx="80" cy="70" r="4" fill="${p.c}" stroke="${p.d}"/><circle cx="72" cy="78" r="10" fill="${p.c}" stroke="${p.d}" stroke-width="1.5"/><path d="M66 77q2 2 4 0M74 77q2 2 4 0" stroke="#22304a" stroke-width="1.2" fill="none" ${ST}/><ellipse cx="72" cy="83" rx="4" ry="3" fill="#e8c39a"/>
+  ${[0,.8,1.6].map(d=>`<text x="84" y="62" font-size="10" font-weight="700" fill="#fff" ${an('up','50% 50%',2.4,d)}>Z</text>`).join('')}
+  <path d="M164 70q-4 18 10 18h4q14 0 10-18z" fill="#f3b23a" stroke="#c4862a" stroke-width="1.5"/><rect x="164" y="64" width="24" height="7" rx="3" fill="#c4862a"/><path d="M170 71v6" stroke="#f3b23a" stroke-width="3" ${ST}/>
+  ${[20,60,110,150,185].map((x,i)=>`<circle cx="${x}" cy="0" r="2" fill="#fff" ${an('fall','50% 50%',4+i%3,i*.7)}/>`).join('')}`,
+ penguin:p=>`${SKY('#e3f4ff')}${WAT(70,'#4aa3e0',1)}<path d="M-5 68h112l6 6-4 36H-5z" fill="#ffffff" stroke="#bfe6ff" stroke-width="2"/>
+  <g class="run" style="animation-duration:3.2s"><ellipse cx="20" cy="94" rx="12" ry="5" fill="${p.c}"/><ellipse cx="22" cy="95" rx="8" ry="3" fill="#fff"/><path d="M32 93l4 1-4 2z" fill="#ffb020"/><path d="M8 94l-5-3v6z" fill="${p.c}"/></g>
+  <g transform="translate(56 70) scale(1.4) translate(-56 -70)"><g class="pace"><g ${an('sw','50% 100%',.35)}><path d="M48 70h6M58 70h6" stroke="#ffb020" stroke-width="3" ${ST}/><path d="M44 50q-6 8-4 14M68 50q6 8 4 14" stroke="${p.c}" stroke-width="4" fill="none" ${ST}/>
+  <ellipse cx="56" cy="52" rx="12" ry="18" fill="${p.c}"/><ellipse cx="56" cy="56" rx="8" ry="13" fill="#fff"/>${ey(52,42)}${ey(60,42)}<path d="M53 46l3 4 3-4z" fill="#ffb020"/></g></g></g>`
+};
 /* 동물마다 아기에게 들려줄 짧은 설명 */
 const INFO={
  dog:'강아지는 꼬리를 살랑살랑 흔들며 반가워해요. 냄새를 아주 잘 맡아요.',
@@ -259,7 +363,7 @@ const sky=document.getElementById('sky');
 function bubble(x,y,col,size){const b=document.createElement('div');b.className='bub';const s=size||30+Math.random()*40;Object.assign(b.style,{left:x+'px',top:y+'px',width:s+'px',height:s+'px',background:col});sky.appendChild(b);setTimeout(()=>b.remove(),1700)}
 function word(x,y,w,col){const d=document.createElement('div');d.className='word';d.textContent=w;d.style.left=x+'px';d.style.top=y+'px';d.style.color=col;sky.appendChild(d);setTimeout(()=>d.remove(),1300)}
 const busy={};
-function play(id,withVoice=true){const p=P.find(q=>q.id===id),el=stage.classList.contains('on')?stage.querySelector('svg'):document.getElementById('pad-'+id);
+function play(id,withVoice=true){const p=P.find(q=>q.id===id),el=stage.classList.contains('on')?stage.querySelector('.face'):document.getElementById('pad-'+id);
  const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.4;
  el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),500);
  if(busy[id])return;busy[id]=1;setTimeout(()=>busy[id]=0,350);
@@ -276,7 +380,7 @@ const rnd=()=>{let id;do{id=pick(P).id}while(id===last&&P.length>1);last=id;retu
 
 const stage=document.getElementById('stage');let cur='';
 function showStage(id){const p=P.find(q=>q.id===id);cur=id;stage.style.setProperty('--sc',p.c==='#ffffff'?'#9fd3ff':p.c);stage.style.setProperty('--sd',p.d);
- stage.querySelector('svg').innerHTML=art[id](p);stage.querySelector('b').textContent=p.say;stage.querySelector('small').textContent=p.name;stage.querySelector('p').textContent=INFO[id]||'';
+ stage.querySelector('.face').innerHTML=art[id](p);stage.querySelector('.scene svg').innerHTML=SC[id]?SC[id](p):'';stage.classList.toggle('noscene',!SC[id]);stage.querySelector('b').textContent=p.say;stage.querySelector('small').textContent=p.name;stage.querySelector('p').textContent=INFO[id]||'';
  stage.classList.add('on');stage.classList.remove('in','hit');void stage.offsetWidth;stage.classList.add('in')}
 function hideStage(){stage.classList.remove('on','in','hit');cur='';try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
 /* 아기가 화면을 두드리면 지금 동물 소리를 한 번 더 */
