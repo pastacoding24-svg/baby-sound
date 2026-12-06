@@ -398,7 +398,7 @@ function hideStage(){stage.classList.remove('on','in','hit');cur='';try{if(docum
 /* 아기가 화면을 두드리면 지금 동물 소리를 한 번 더 */
 stage.addEventListener('pointerdown',e=>{if(e.target.closest('.x')||!cur)return;e.stopPropagation();stage.classList.remove('in','hit');void stage.offsetWidth;stage.classList.add('hit');play(cur,voiceOn)});
 document.getElementById('stop').addEventListener('click',e=>{e.stopPropagation();setMode(false,false)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&autoOn)setMode(false,false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&(autoOn||talkOn))setMode(false,false)});
 async function autoLoop(my){while(autoOn&&my===run){if(!document.hidden){const id=rnd();showStage(id);await wait(450);if(!autoOn||my!==run)break;stage.classList.add('hit');play(id,voiceOn);setTimeout(()=>stage.classList.remove('hit'),650)}const t0=Date.now();await wait(SND_LEN[cur||'dog']+300);while(talking&&autoOn&&my===run&&Date.now()-t0<40000)await wait(200);
  await wait((voiceOn&&TTS?1300:1200+(INFO[cur]?(INFO[cur]||'').length*90:0))+Math.random()*800)}}
 const ANIMAL={dog:'강아지',cat:'고양이',duck:'오리',cow:'젖소',pig:'돼지',chick:'병아리',lion:'사자',elephant:'코끼리',monkey:'원숭이',zebra:'얼룩말',giraffe:'기린',hippo:'하마',tiger:'호랑이',bear:'곰',penguin:'펭귄'};
@@ -408,7 +408,7 @@ const ASK=['우리 아기, 이게 누구지?','어, 저기 누가 있네?','누�
 async function scene(my){const live=()=>talkOn&&my===run;
  const kind=Math.random();
  if(kind<.6){const id=pick(Object.keys(ANIMAL));const el=document.getElementById('pad-'+id),p=P.find(q=>q.id===id);
-  el.scrollIntoView({block:'nearest',behavior:'smooth'});el.classList.add('look');
+  showStage(id);
   await say(pick(ASK));if(!live())return el.classList.remove('look');
   await say(ya(ANIMAL[id])+'! 안녕, '+ya(ANIMAL[id])+'!');if(!live())return el.classList.remove('look');
   await say(nun(ANIMAL[id])+' 어떻게 울지?');if(!live())return el.classList.remove('look');
@@ -423,8 +423,8 @@ async function scene(my){const live=()=>talkOn&&my===run;
   for(let i=0;i<3;i++){noise(0,.09,1800,.6,1);bubble(innerWidth*(.3+Math.random()*.4),innerHeight*.6,pick(cols),60);await wait(380)}
   await wait(300);if(!live())return;await say(pick(PRAISE));}
 }
-async function talkLoop(my){await say('안녕, 우리 아기! 같이 놀자!');while(talkOn&&my===run){if(!document.hidden)await scene(my);await wait(1800)}}
-function setMode(a,t){const stopping=(autoOn&&!a)||(talkOn&&!t);if(a&&!autoOn){try{const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;const r=f&&f.call(d);if(r&&r.catch)r.catch(()=>{})}catch(e){}}if(!a)hideStage();autoOn=a;talkOn=t;run++;if(stopping){try{speechSynthesis.cancel()}catch(e){}}
+async function talkLoop(my){showStage(rnd());await say('안녕, 우리 아기! 같이 놀자!');while(talkOn&&my===run){if(!document.hidden)await scene(my);await wait(1800)}}
+function setMode(a,t){const stopping=(autoOn&&!a)||(talkOn&&!t);if((a&&!autoOn)||(t&&!talkOn)){try{const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;const r=f&&f.call(d);if(r&&r.catch)r.catch(()=>{})}catch(e){}}if(!a&&!t)hideStage();autoOn=a;talkOn=t;run++;if(stopping){try{speechSynthesis.cancel()}catch(e){}}
  document.querySelectorAll('.pad.look').forEach(e=>e.classList.remove('look'));
  const ab=document.getElementById('auto'),tb=document.getElementById('talk');
  ab.setAttribute('aria-pressed',a);ab.querySelector('.lb').textContent=a?'자동 소리 멈추기':'자동 소리';
