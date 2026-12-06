@@ -129,11 +129,7 @@ const P=[
  {id:'hippo',name:'하마',say:'푸하하',c:'#b9a3c9',d:'#6e5785'},
  {id:'tiger',name:'호랑이',say:'어흥',c:'#ffa94d',d:'#c4621a'},
  {id:'bear',name:'곰',say:'으르렁',c:'#a9784f',d:'#6b4428'},
- {id:'penguin',name:'펭귄',say:'꾸악꾸악',c:'#3b4a66',d:'#1f2a40'},
- {id:'drum',name:'북',say:'둥둥',c:'#ff7a59',d:'#c4472c'},
- {id:'xylo',name:'실로폰',say:'딩동댕',c:'#7ad7c4',d:'#2f9e8a'},
- {id:'bell',name:'방울',say:'딸랑딸랑',c:'#ffd95e',d:'#d49b12'},
- {id:'star',name:'반짝 별',say:'반짝반짝',c:'#b9a6ff',d:'#7b61e0'}
+ {id:'penguin',name:'펭귄',say:'꾸악꾸악',c:'#3b4a66',d:'#1f2a40'}
 ];
 
 /* 자동 소리 화면 아래쪽: 동물의 전체 모습이 설명처럼 움직이는 장면 (200×110) */
@@ -370,7 +366,7 @@ function play(id,withVoice=true){const p=P.find(q=>q.id===id),el=stage.classList
  try{SND[id]()}catch(err){}
  word(cx,cy,p.say,p.d);for(let i=0;i<6;i++)bubble(cx+(Math.random()-.5)*r.width,cy+(Math.random()-.3)*r.height*.6,p.c);
  if(INFO[id]&&!talkOn&&!(withVoice&&voiceOn&&TTS))setTimeout(()=>caption(INFO[id]),SND_LEN[id]);
- if(withVoice)speak(p.say,id==='star'?2300:INFO[id]?SND_LEN[id]+150:750,INFO[id])}
+ if(withVoice)speak(p.say,INFO[id]?SND_LEN[id]+150:750,INFO[id])}
 grid.addEventListener('click',e=>{const el=e.target.closest('.pad');if(!el)return;e.stopPropagation();play(el.dataset.id,!talkOn)});
 
 /* 자동 소리 & 목소리 놀이 */
@@ -404,14 +400,12 @@ async function scene(my){const live=()=>talkOn&&my===run;
   caption(p.say+'! '+p.say+'!');await new Promise(r=>utter(p.say,1.25,.8,()=>setTimeout(r,250)));if(!live())return;
   await say(INFO[id]);if(!live())return;
   await say(pick(PRAISE));
- }else if(kind<.75){await say('어디 있지? 어디 있지?');if(!live())return;await wait(500);
+ }else if(kind<.85){await say('어디 있지? 어디 있지?');if(!live())return;await wait(500);
   const d=document.createElement('div');d.className='peek';d.textContent='까꿍!';document.body.appendChild(d);setTimeout(()=>d.remove(),1500);
   tone(660,0,.15,'triangle',.3);tone(990,.12,.3,'triangle',.3);await say('까꿍!',{pitch:1.3,rate:1});if(!live())return;await say('여기 있지롱!');
- }else if(kind<.88){await say('우리 다 같이 박수 칠까? 짝짝짝!');if(!live())return;
+ }else{await say('우리 다 같이 박수 칠까? 짝짝짝!');if(!live())return;
   for(let i=0;i<3;i++){noise(0,.09,1800,.6,1);bubble(innerWidth*(.3+Math.random()*.4),innerHeight*.6,pick(cols),60);await wait(380)}
-  play('drum',false);await wait(900);if(!live())return;await say(pick(PRAISE));
- }else{const id=pick(['xylo','bell','star']);const n={xylo:'실로폰',bell:'방울',star:'반짝 별'}[id];
-  await say(n+' 소리 들어 볼까?');if(!live())return;play(id,false);await wait(SND_LEN[id]+300);if(!live())return;await say(pick(['예쁜 소리다!','또 들어 볼까?','우와, 신기하다!']));}
+  await wait(300);if(!live())return;await say(pick(PRAISE));}
 }
 async function talkLoop(my){await say('안녕, 우리 아기! 같이 놀자!');while(talkOn&&my===run){if(!document.hidden)await scene(my);await wait(1800)}}
 function setMode(a,t){const stopping=(autoOn&&!a)||(talkOn&&!t);if(a&&!autoOn){try{const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;const r=f&&f.call(d);if(r&&r.catch)r.catch(()=>{})}catch(e){}}if(!a)hideStage();autoOn=a;talkOn=t;run++;if(stopping){try{speechSynthesis.cancel()}catch(e){}}
