@@ -70,6 +70,20 @@ h1{margin:0;font-size:clamp(30px,6vw,46px);line-height:1.05;font-weight:400}
 @keyframes boing{0%{transform:scale(.2) translateY(40%);opacity:0}100%{transform:none;opacity:1}}
 .peek{position:fixed;inset:0;z-index:5;display:grid;place-items:center;pointer-events:none;font-size:clamp(70px,18vw,160px);color:#ff7a59;-webkit-text-stroke:4px #fff;paint-order:stroke;animation:pk 1.4s ease-out forwards}
 @keyframes pk{0%{transform:scale(.2);opacity:0}30%{transform:scale(1.15);opacity:1}70%{transform:scale(1)}100%{opacity:0}}
+.setb{font:inherit;font-size:17px;min-height:48px;padding:0 18px;border:0;border-radius:99px;background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--shadow);cursor:pointer}
+.setb[aria-expanded=true]{background:#ffd95e;color:#22304a}
+.setp{position:relative;z-index:1;margin:6px max(4vw,14px) 4px;padding:14px;border-radius:28px;background:light-dark(rgba(255,255,255,.45),rgba(255,255,255,.06));display:flex;flex-direction:column;gap:12px}
+.setp[hidden]{display:none}.setp .vrow{margin:0}
+.modes{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,24px);margin:12px max(4vw,14px) 18px}
+.modes .mode{font:inherit;border:0;border-radius:36px;min-height:clamp(150px,28vh,240px);padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;color:#fff;background:#ff7a59;box-shadow:0 10px 0 #c4472c;transition:transform .12s}
+.modes #talk{background:#6fb7ff;box-shadow:0 10px 0 #3a7fc4}
+.modes .mode[aria-pressed=true]{background:#2f9e8a;box-shadow:0 10px 0 #1d6b5d}
+.modes .mode:active{transform:translateY(6px);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.modes .ic{font-size:clamp(48px,10vw,84px);line-height:1}
+.modes .lb{font-size:clamp(26px,5.5vw,42px);line-height:1.1}
+.modes small{font-size:clamp(14px,2.6vw,18px);opacity:.92}
+.modes .mode:focus-visible,.setb:focus-visible{outline:4px solid #22304a;outline-offset:4px}
+@media(max-width:420px){.modes{grid-template-columns:1fr}.modes .mode{min-height:130px}}
 .tog button:focus-visible,.pad:focus-visible{outline:4px solid #ff7a59;outline-offset:3px}
 .credit{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 max(4vw,14px) 30px;font-size:14px;opacity:.75}.credit summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.credit p{margin:0;font-family:system-ui,sans-serif;line-height:1.5}
 #wake{position:fixed;z-index:9;left:50%;bottom:120px;transform:translateX(-50%);display:none;padding:16px 28px;border-radius:28px;background:#ff7a59;color:#fff;font-size:clamp(22px,4.5vw,30px);line-height:1.2;text-align:center;box-shadow:0 6px 0 #c4472c;pointer-events:none;animation:breathe 1.4s ease-in-out infinite}
@@ -97,15 +111,17 @@ main{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-
 <div class="cloud" style="width:110px;height:30px;bottom:6%;left:30%"></div>
 <header>
   <h1>아기랑 소리 놀이</h1>
-  <div class="tog">
-    <button id="auto" class="mode" aria-pressed="false">자동 소리</button>
-    <button id="talk" class="mode" aria-pressed="false">목소리 놀이</button>
-    <button id="voice" aria-pressed="true">목소리 켜짐</button>
-    <button id="music" aria-pressed="true">빈 곳 음악 켜짐</button>
-  </div>
+  <button id="setb" class="setb" aria-expanded="false" aria-controls="setp">⚙️ 설정</button>
 </header>
-<p class="hint">그림을 누르면 소리가 나요. 빈 하늘을 톡톡 만지면 방울 노래가 퐁퐁 올라와요. <br>‘자동 소리’는 혼자서 계속 소리를 내고, ‘목소리 놀이’는 사람 목소리로 아기에게 말을 걸며 놀아 줘요.</p>
-<div class="vrow"><button id="vtest">목소리 확인</button><label class="sl">말 빠르기 <input type="range" id="spd" min="0.6" max="2" step="0.05"><output id="spdv"></output></label><label class="sl">목소리 높이 <input type="range" id="pit" min="0.5" max="2" step="0.05"><output id="pitv"></output></label><span id="vst">음성 확인 중…</span></div>
+<section id="setp" class="setp" hidden>
+  <div class="tog"><button id="voice" aria-pressed="true">목소리 켜짐</button><button id="music" aria-pressed="true">빈 곳 음악 켜짐</button></div>
+  <div class="vrow"><button id="vtest">목소리 확인</button><label class="sl">말 빠르기 <input type="range" id="spd" min="0.6" max="2" step="0.05"><output id="spdv"></output></label><label class="sl">목소리 높이 <input type="range" id="pit" min="0.5" max="2" step="0.05"><output id="pitv"></output></label><span id="vst">음성 확인 중…</span></div>
+</section>
+<div class="modes">
+  <button id="auto" class="mode" aria-pressed="false"><span class="ic">🐶</span><span class="lb">자동 소리</span><small>동물이 차례로 나와 울어요</small></button>
+  <button id="talk" class="mode" aria-pressed="false"><span class="ic">🗣️</span><span class="lb">목소리 놀이</span><small>목소리로 아기에게 말을 걸어요</small></button>
+</div>
+<p class="hint">아래 동물 그림을 누르면 소리가 나요. 빈 하늘을 톡톡 만지면 방울 노래가 퐁퐁 올라와요.</p>
 <main id="grid"></main>
 <details class="credit"><summary>소리 출처</summary><p>동물 소리는 위키미디어 공용의 녹음을 잘라 썼어요. 각 저작자와 라이선스: 강아지 – Amada44 (CC BY-SA 3.0), 고양이 – Tobias Puderer (CC BY-SA 3.0), 오리 – Jonathon Jongsma (CC BY-SA 3.0), 젖소 – MichaeltheFox8621 (CC BY-SA 4.0), 돼지 – erdie (CC BY 3.0)·Secretlondon (CC BY-SA 3.0), 병아리 – Md. Tahmid Hossain (CC0), 사자 – த*உழவன் (퍼블릭 도메인), 코끼리 – தகவலுழவன் (CC0), 원숭이(일본원숭이) – Furuyama T·Kobayasi K·Riquimaroux H (CC BY 4.0), 얼룩말 – DiegoC472 (CC BY-SA 4.0), 기린 – Anton Baotic·Florian Sicks·Angela S. Stoeger (CC BY-SA 4.0), 하마 – LokYYs (CC BY-SA 4.0), 호랑이 – Bilberryerer (CC BY-SA 4.0), 곰 – Shizhao (CC BY 3.0), 펭귄(아프리카펭귄) – Favaro L 외 (CC BY 4.0). 잘라 다듬은 소리도 같은 라이선스를 따라요.</p></details>
 <div id="sky"></div>
@@ -411,8 +427,8 @@ async function talkLoop(my){await say('안녕, 우리 아기! 같이 놀자!');w
 function setMode(a,t){const stopping=(autoOn&&!a)||(talkOn&&!t);if(a&&!autoOn){try{const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;const r=f&&f.call(d);if(r&&r.catch)r.catch(()=>{})}catch(e){}}if(!a)hideStage();autoOn=a;talkOn=t;run++;if(stopping){try{speechSynthesis.cancel()}catch(e){}}
  document.querySelectorAll('.pad.look').forEach(e=>e.classList.remove('look'));
  const ab=document.getElementById('auto'),tb=document.getElementById('talk');
- ab.setAttribute('aria-pressed',a);ab.textContent=a?'자동 소리 멈추기':'자동 소리';
- tb.setAttribute('aria-pressed',t);tb.textContent=t?'목소리 놀이 멈추기':'목소리 놀이';
+ ab.setAttribute('aria-pressed',a);ab.querySelector('.lb').textContent=a?'자동 소리 멈추기':'자동 소리';
+ tb.setAttribute('aria-pressed',t);tb.querySelector('.lb').textContent=t?'목소리 놀이 멈추기':'목소리 놀이';
  remember();A();const my=run,go=()=>{if(a)autoLoop(my);if(t)talkLoop(my)};stopping?setTimeout(go,200):go();if(!a&&!t)cap.classList.remove('on')}
 /* 하던 놀이(자동 소리·목소리 놀이)를 기억해 두었다가 새로고침되면 이어서 해요 (30분 안) */
 const RK='bs-resume';
@@ -425,6 +441,8 @@ function resume(){let r=null;try{r=JSON.parse(localStorage.getItem(RK)||'null')}
  /* 브라우저는 손가락으로 누르기 전에는 소리를 막을 수 있어요: 그럴 때만 안내 */
  setTimeout(()=>{const a=A();if(!a||a.state!=='running'||(TTS&&voiceOn&&!started))wake.classList.add('on')},1200);
  document.addEventListener('pointerdown',()=>{wake.classList.remove('on');A()},{capture:true,once:true})}
+const setb=document.getElementById('setb'),setp=document.getElementById('setp');
+setb.addEventListener('click',e=>{e.stopPropagation();const o=setp.hidden;setp.hidden=!o;setb.setAttribute('aria-expanded',o)});
 document.getElementById('auto').addEventListener('click',()=>setMode(!autoOn,false));
 document.getElementById('talk').addEventListener('click',()=>setMode(false,!talkOn));
 
